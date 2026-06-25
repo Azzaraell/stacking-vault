@@ -5,7 +5,7 @@ second ERC-20 token distributed linearly over a configurable reward period.
 Built with Foundry + OpenZeppelin, 100% test coverage.
 
 This is **Proyek 2** of the portfolio. It reuses the staking token **PORT** from
-[Proyek 1 (erc20-mint-dapp)](../erc20-mint-dapp), already deployed on Ethereum Sepolia.
+[Proyek 1 (erc20-mint-dapp)](https://github.com/Azzaraell/erc20-mint-dapp), already deployed on Ethereum Sepolia.
 
 ## What it demonstrates
 
