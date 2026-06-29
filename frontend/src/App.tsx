@@ -95,6 +95,8 @@ function StakePanel({address}: {address: `0x${string}`}) {
       {address: VAULT_ADDRESS, abi: VAULT_ABI, functionName: "earned", args: [address]},
       {address: VAULT_ADDRESS, abi: VAULT_ABI, functionName: "totalStaked"},
     ],
+    // Poll so claimable rewards tick up live between transactions.
+    query: {refetchInterval: 1000},
   });
 
   const {writeContract, data: txHash, isPending, error, reset} = useWriteContract();

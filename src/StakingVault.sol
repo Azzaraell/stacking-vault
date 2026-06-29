@@ -55,16 +55,21 @@ contract StakingVault is Ownable, ReentrancyGuard {
 
     error ZeroAmount();
     error ZeroAddress();
+    error StakingAndRewardTokenIdentical();
     error InsufficientStakedBalance(uint256 requested, uint256 available);
     error RewardPeriodActive();
     error RewardTooHigh(uint256 provided, uint256 balance);
     error CannotRecoverStakingToken();
 
     /// @param _stakingToken Token users deposit.
-    /// @param _rewardToken Token paid as rewards (may differ from staking token).
+    /// @param _rewardToken Token paid as rewards. Must differ from the staking
+    ///        token: the solvency check in `notifyRewardAmount` reads this
+    ///        contract's reward-token balance, so a shared token would count
+    ///        staked principal as reward backing and let deposits be paid out.
     /// @param _owner Initial owner (manages reward funding and duration).
     constructor(address _stakingToken, address _rewardToken, address _owner) Ownable(_owner) {
         if (_stakingToken == address(0) || _rewardToken == address(0)) revert ZeroAddress();
+        if (_stakingToken == _rewardToken) revert StakingAndRewardTokenIdentical();
         stakingToken = IERC20(_stakingToken);
         rewardToken = IERC20(_rewardToken);
     }

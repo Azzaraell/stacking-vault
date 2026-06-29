@@ -69,6 +69,13 @@ contract StakingVaultTest is Test {
         new StakingVault(address(stakingToken), address(0), owner);
     }
 
+    function test_Constructor_RevertsWhenStakingAndRewardIdentical() public {
+        // A shared token would let the solvency check treat staked principal as
+        // reward backing, so the constructor must reject it.
+        vm.expectRevert(StakingVault.StakingAndRewardTokenIdentical.selector);
+        new StakingVault(address(stakingToken), address(stakingToken), owner);
+    }
+
     /*//////////////////////////////////////////////////////////////
                                  STAKE
     //////////////////////////////////////////////////////////////*/

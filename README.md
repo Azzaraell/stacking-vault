@@ -1,11 +1,15 @@
-# StakingVault — ERC-20 Staking Rewards (Proyek 2)
+# StakingVault — ERC-20 Staking Rewards (Foundry + React)
 
-A production-pattern **staking rewards vault**: stake one ERC-20 token, earn a
-second ERC-20 token distributed linearly over a configurable reward period.
-Built with Foundry + OpenZeppelin, 100% test coverage.
+A staking rewards vault you can fork as a starter template: stake one ERC-20
+token, earn a second ERC-20 token distributed linearly over a configurable
+reward period. Built with Foundry + OpenZeppelin and a minimal React/wagmi
+frontend, with 100% test coverage on the contracts.
 
-This is **Proyek 2** of the portfolio. It reuses the staking token **PORT** from
-[Proyek 1 (erc20-mint-dapp)](https://github.com/Azzaraell/erc20-mint-dapp), already deployed on Ethereum Sepolia.
+The accounting follows the Synthetix `StakingRewards` pattern. The example
+deployment stakes the **PORT** token from the sibling
+[erc20-mint-dapp](https://github.com/Azzaraell/erc20-mint-dapp) repo, but any
+standard ERC-20 works — point the deploy script and frontend env at your own
+token addresses.
 
 ## What it demonstrates
 
@@ -49,11 +53,11 @@ forge coverage --no-match-coverage "(test|script)"
 ```
 | File                 | % Lines         | % Statements    | % Branches      | % Funcs         |
 | src/RewardToken.sol  | 100.00% (3/3)   | 100.00% (3/3)   | 100.00% (1/1)   | 100.00% (1/1)   |
-| src/StakingVault.sol | 100.00% (70/70) | 100.00% (78/78) | 100.00% (13/13) | 100.00% (15/15) |
+| src/StakingVault.sol | 100.00% (71/71) | 100.00% (80/80) | 100.00% (14/14) | 100.00% (15/15) |
 ```
 
-32 tests pass, including fuzz tests for stake/withdraw round-trips and the
-invariant that a lone staker is never owed more than the funded rewards.
+33 tests pass, including fuzz tests for stake/withdraw round-trips and for the
+property that a lone staker is never owed more than the funded rewards.
 
 ## Deploy (Sepolia)
 
@@ -72,6 +76,24 @@ fully live staking program in one transaction batch.
 
 Config is overridable via env (`STAKING_TOKEN`, `REWARD_FUND`, `REWARD_NAME`,
 `REWARD_SYMBOL`); defaults are baked into `Deploy.s.sol`.
+
+## Frontend
+
+A minimal React + wagmi dApp lives in `frontend/`: connect an injected wallet,
+approve, stake, withdraw, and claim. Claimable rewards refresh on a 1s interval
+so they tick up live during a demo.
+
+```bash
+cd frontend
+npm install
+cp .env.example .env     # then fill in the deployed addresses
+npm run dev
+```
+
+Set `VITE_VAULT_ADDRESS` and `VITE_REWARD_TOKEN_ADDRESS` (and
+`VITE_STAKING_TOKEN_ADDRESS` if you deployed your own staking token) in `.env` to
+the addresses from the deploy step. Unset values fall back to a placeholder zero
+address, except the staking token, which falls back to the example PORT token.
 
 ## Notes
 

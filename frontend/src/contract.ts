@@ -10,7 +10,8 @@ const PLACEHOLDER = "0x0000000000000000000000000000000000000000";
 export const VAULT_ADDRESS = (import.meta.env.VITE_VAULT_ADDRESS ??
   PLACEHOLDER) as `0x${string}`;
 
-// Staking token (PORT) deployed in Proyek 1 on Sepolia.
+// Fallback is the example staking token (PORT) on Sepolia from the
+// erc20-mint-dapp repo. Override with your own token via VITE_STAKING_TOKEN_ADDRESS.
 export const STAKING_TOKEN_ADDRESS = (import.meta.env.VITE_STAKING_TOKEN_ADDRESS ??
   "0xc433A842b35F273DcC6F36138f09A649bB1cC3e5") as `0x${string}`;
 
